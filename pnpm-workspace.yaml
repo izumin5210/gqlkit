@@ -11,7 +11,7 @@ allowBuilds:
   sharp: true
 
 catalog:
-  graphql: "16.15.0"
+  graphql: "17.1.0"
 onlyBuiltDependencies:
   - "@prisma/engines"
   - "better-sqlite3"

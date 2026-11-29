@@ -44,7 +44,7 @@
     "typecheck": "tsc --noEmit"
   },
   "peerDependencies": {
-    "graphql": "^16.9.0"
+    "graphql": "^16.9.0 || ^17.0.0"
   },
   "peerDependenciesMeta": {
     "graphql": {
