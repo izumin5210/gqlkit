@@ -52,7 +52,7 @@
     }
   },
   "devDependencies": {
-    "@graphql-tools/schema": "10.0.38",
+    "@graphql-tools/schema": "10.1.5",
     "graphql": "catalog:"
   }
 }
