@@ -23,7 +23,7 @@
   "devDependencies": {
     "@changesets/changelog-github": "1.0.1",
     "@changesets/cli": "3.0.3",
-    "@types/node": "24.19.4",
+    "@types/node": "26.6.11",
     "@vitest/coverage-v8": "5.1.2",
     "dependency-cruiser": "18.9.0",
     "graphql": "catalog:",
