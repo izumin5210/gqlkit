@@ -436,8 +436,8 @@ importers:
         specifier: 2.0.0-beta.1
         version: 2.0.0-beta.1
       '@docsearch/css':
-        specifier: ^4.0.0
-        version: 4.4.0
+        specifier: ^5.0.0
+        version: 5.2.0
       '@docsearch/react':
         specifier: ^4.0.0
         version: 4.4.0(@algolia/client-search@5.46.2)(@types/react@19.3.3)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)(search-insights@2.17.3)
@@ -764,6 +764,9 @@ packages:
 
   '@docsearch/css@4.4.0':
     resolution: {integrity: sha512-e9vPgtih6fkawakmYo0Y6V4BKBmDV7Ykudn7ADWXUs5b6pmtBRwDbpSG/WiaUG63G28OkJDEnsMvgIAnZgGwYw==}
+
+  '@docsearch/css@5.2.0':
+    resolution: {integrity: sha512-KqJjLYMniiiKgZFdK+f7LTy3ZTL5r13buvxagNjDnYVGfa0NR+bb9BnjZq3FTl3VvsmkeW3aSr9AGIZsiQXY/A==}
 
   '@docsearch/react@4.4.0':
     resolution: {integrity: sha512-z12zeg1mV7WD4Ag4pKSuGukETJLaucVFwszDXL/qLaEgRqxEaVacO9SR1qqnCXvZztlvz2rt7cMqryi/7sKfjA==}
@@ -5899,6 +5902,8 @@ snapshots:
       react-dom: 19.2.4(react@19.2.4)
 
   '@docsearch/css@4.4.0': {}
+
+  '@docsearch/css@5.2.0': {}
 
   '@docsearch/react@4.4.0(@algolia/client-search@5.46.2)(@types/react@19.3.3)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)(search-insights@2.17.3)':
     dependencies:
