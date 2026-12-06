@@ -21,7 +21,7 @@ type Tag {
 
 extend type Query {
   """Defined in: src/gqlkit/schema/types.ts"""
-  advanced(tags: [Tag!]! = [{name: "default"}]): String!
+  advanced(tags: [Tag!]! = [{ name: "default" }]): String!
   """Defined in: src/gqlkit/schema/types.ts"""
-  settings(config: NestedConfig! = {enabled: true, value: 100}, limits: [Int!]! = [10, 20, 30]): Settings!
+  settings(config: NestedConfig! = { enabled: true, value: 100 }, limits: [Int!]! = [10, 20, 30]): Settings!
 }

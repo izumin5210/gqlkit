@@ -43,7 +43,7 @@ input FilterInput {
 
 """Defined in: src/gqlkit/schema/types.ts"""
 input SettingsInput {
-  config: NestedConfig! = {enabled: true, value: 100}
+  config: NestedConfig! = { enabled: true, value: 100 }
   limits: [Int!]! = [10, 20, 30]
 }
 
@@ -51,7 +51,7 @@ extend type Query {
   """Defined in: src/gqlkit/schema/types.ts"""
   advanced(nestedArray: [[String!]!]! = [["a", "b"], ["c", "d"]], enumList: [Status!]! = [ACTIVE, PENDING]): String!
   """Defined in: src/gqlkit/schema/types.ts"""
-  settings(config: NestedConfig! = {enabled: true, value: 100}, limits: [Int!]! = [10, 20, 30]): NestedConfig!
+  settings(config: NestedConfig! = { enabled: true, value: 100 }, limits: [Int!]! = [10, 20, 30]): NestedConfig!
   """Defined in: src/gqlkit/schema/types.ts"""
   tasks(status: Status! = ACTIVE, priorities: [Priority!]! = [MEDIUM, HIGH], tags: [String!]! = ["default"]): [Task!]!
 }
