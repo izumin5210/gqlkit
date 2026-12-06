@@ -2,6 +2,7 @@ import path from "node:path";
 import {
   type ConstArgumentNode,
   type ConstDirectiveNode,
+  type ConstObjectFieldNode,
   type ConstValueNode,
   type DefinitionNode,
   type DirectiveDefinitionNode,
@@ -197,8 +198,8 @@ function buildDirectiveArgumentValue(
     case "object":
       return {
         kind: Kind.OBJECT,
-        fields: value.fields.map((f) => ({
-          kind: Kind.OBJECT_FIELD as const,
+        fields: value.fields.map((f): ConstObjectFieldNode => ({
+          kind: Kind.OBJECT_FIELD,
           name: buildNameNode(f.name),
           value: buildDirectiveArgumentValue(f.value, null),
         })),
