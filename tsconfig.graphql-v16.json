@@ -1,0 +1,14 @@
+{
+  // Mixed into a package's tsconfig.graphql-v16.json to typecheck it against
+  // graphql 16.9.0, the floor of the peer range, instead of the catalog's.
+  "compilerOptions": {
+    "noEmit": true,
+    "paths": {
+      "graphql": ["./node_modules/graphql-v16/index.d.ts"],
+      "graphql/*": [
+        "./node_modules/graphql-v16/*",
+        "./node_modules/graphql-v16/*/index.d.ts"
+      ]
+    }
+  }
+}

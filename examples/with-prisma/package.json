@@ -9,7 +9,8 @@
     "start": "node --import tsx src/server.ts",
     "dev": "pnpm prisma:generate && pnpm prisma:push && pnpm gen && pnpm start",
     "test": "pnpm -w test -- --project examples/with-prisma",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "typecheck:graphql-v16": "tsc -p tsconfig.graphql-v16.json"
   },
   "dependencies": {
     "@gqlkit-ts/runtime": "workspace:*",
