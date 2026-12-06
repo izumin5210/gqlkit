@@ -149,18 +149,17 @@ type ResolvableKeyFields<Directives> = Directives extends readonly [
   infer Head,
   ...infer Tail,
 ]
-  ?
-      | (Head extends {
-          readonly " $gqlkitFederationDirective": "key";
-          readonly " $directiveArgs": infer Args;
-        }
-          ? Args extends { readonly resolvable: false }
-            ? never
-            : Args extends { readonly fields: infer Fields extends string }
-              ? Fields
-              : never
-          : never)
-      | ResolvableKeyFields<Tail>
+  ? | (Head extends {
+        readonly " $gqlkitFederationDirective": "key";
+        readonly " $directiveArgs": infer Args;
+      }
+        ? Args extends { readonly resolvable: false }
+          ? never
+          : Args extends { readonly fields: infer Fields extends string }
+            ? Fields
+            : never
+        : never)
+    | ResolvableKeyFields<Tail>
   : never;
 
 type ReferenceForKey<TEntity, Fields> = Fields extends string

@@ -1177,13 +1177,11 @@ async function processExportDeclaration(
           ? await checker.getAliasedSymbol(exportedSymbol)
           : exportedSymbol;
 
-      if (
-        !(
-          resolvedSymbol.flags & SymbolFlags.TypeAlias ||
-          resolvedSymbol.flags & SymbolFlags.Interface ||
-          resolvedSymbol.flags & SymbolFlags.Enum
-        )
-      ) {
+      if (!(
+        resolvedSymbol.flags & SymbolFlags.TypeAlias ||
+        resolvedSymbol.flags & SymbolFlags.Interface ||
+        resolvedSymbol.flags & SymbolFlags.Enum
+      )) {
         continue;
       }
 
