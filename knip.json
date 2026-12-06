@@ -16,5 +16,6 @@
     }
   },
   "ignoreWorkspaces": ["examples/*", "packages/docs"],
-  "ignoreDependencies": ["graphql", "tsx"]
+  "ignoreDependencies": ["graphql", "tsx"],
+  "ignoreBinaries": ["prisma"]
 }

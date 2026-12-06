@@ -28,10 +28,7 @@ import {
   type ResolverType,
 } from "./resolver-field-iterator.js";
 
-export type {
-  InlineUnionMemberInfo,
-  InlineUnionWithContext,
-} from "./inline-union-types.js";
+export type { InlineUnionWithContext } from "./inline-union-types.js";
 
 function createMemberInfo(
   memberType: TSTypeReference,
