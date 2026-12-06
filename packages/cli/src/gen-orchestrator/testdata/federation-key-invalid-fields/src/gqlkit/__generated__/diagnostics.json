@@ -71,7 +71,7 @@
   },
   {
     "code": "INVALID_KEY_FIELDS",
-    "message": "Type 'User': @key(fields: \"\") is invalid: it is not a selection set (Syntax Error: Expected Name, found \"}\".)",
+    "message": "Type 'User': @key(fields: \"\") is invalid: it has an empty selection set",
     "severity": "error",
     "location": {
       "file": "src/gqlkit/schema/types.ts",
@@ -81,7 +81,7 @@
   },
   {
     "code": "INVALID_KEY_FIELDS",
-    "message": "Type 'User': @key(fields: \"id {\") is invalid: it is not a selection set (Syntax Error: Expected Name, found \"}\".)",
+    "message": "Type 'User': @key(fields: \"id(\") is invalid: it is not a selection set (Syntax Error: Expected Name, found \"}\".)",
     "severity": "error",
     "location": {
       "file": "src/gqlkit/schema/types.ts",

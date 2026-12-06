@@ -20,7 +20,7 @@ export type User = GqlObject<
       Key<"avatarUrl">,
       Key<"alias: id">,
       Key<"">,
-      Key<"id {">,
+      Key<"id(">,
     ];
   }
 >;
