@@ -78,7 +78,8 @@ jobs:
         if: matrix.node-version == 'lts/*' && matrix.os == 'ubuntu-latest'
 
   # The catalog pins one graphql version for the whole workspace, so this job
-  # swaps it for the lowest version in @gqlkit-ts/cli's peer range.
+  # swaps it for the lowest version in the packages' peer range. With the
+  # catalog on graphql 17, this is the job that keeps graphql 16 supported.
   test-graphql-lowest:
     runs-on: ubuntu-latest
     name: test / graphql 16.9.0
