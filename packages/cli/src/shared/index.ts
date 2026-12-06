@@ -1,22 +1,8 @@
-export type {
-  DefaultValueDetectionError,
-  DefaultValueDetectionErrorCode,
-  DefaultValueDetectionResult,
-} from "./default-value-detector.js";
 export { collectDiagnostics, deduplicateDiagnostics } from "./diagnostics.js";
 export {
-  type DirectiveArgumentDefinition,
-  type DirectiveDefinitionError,
-  type DirectiveDefinitionErrorCode,
   type DirectiveDefinitionExtractionResult,
   type DirectiveDefinitionInfo,
-  type DirectiveLocation,
   extractDirectiveDefinitions,
 } from "./directive-definition-extractor.js";
-export type {
-  DirectiveDetectionError,
-  DirectiveDetectionErrorCode,
-  DirectiveDetectionResult,
-} from "./directive-detector.js";
 export { toPosixPath } from "./path-utils.js";
 export { convertTsTypeToGraphQLType } from "./type-converter.js";

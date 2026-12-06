@@ -4,7 +4,5 @@ export type {
   ComposeDirectiveLinkConfig,
   FederationConfig,
   GqlkitConfig,
-  HooksConfig,
-  OutputConfig,
   ScalarMappingConfig,
 } from "./types.js";

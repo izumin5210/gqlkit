@@ -1,25 +1,15 @@
-export type {
-  FieldInfo,
-  GraphQLFieldType,
-  GraphQLTypeInfo,
-  GraphQLTypeKind,
-} from "../core/index.js";
 export type { CollectedTypesResult } from "./collector/result-collector.js";
 export {
   type CollectedScalarType,
   type ConfigScalarMapping,
-  type DescriptionSource,
   mergeDescriptions,
   type ScalarMetadataInfo,
 } from "./collector/scalar-collector.js";
 export { convertToGraphQL } from "./converter/graphql-converter.js";
 export {
-  type AppendExtractedTypesParams,
   appendExtractedTypes,
-  type ExtractTypesParams,
   type ExtractTypesResult,
   extractTypes,
-  type FinalizeTypeExtractionParams,
   finalizeTypeExtraction,
 } from "./extract-types.js";
 export type { DiscoveredTypeEntry } from "./extractor/field-type-resolver.js";
@@ -35,20 +25,14 @@ export {
 // resolver-extractor consumes this the same way it consumes `resolveFieldType`
 // above, instead of maintaining its own diverged property-walking copy.
 export {
-  type CompleteTypeExtractionParams,
   completeTypeExtraction,
   createDeclaredTypesExtraction,
   type DeclaredTypesExtraction,
-  type ExtractDeclaredTypesParams,
-  type ExtractFieldsParams,
   type ExtractionOptions,
-  type ExtractionResult,
   extractDeclaredTypes,
   extractFieldsFromType,
-  type ExtractLocalTypeReferencesParams,
   extractLocalTypeReferences,
   extractTypesFromProgram,
-  type FieldExtractionResult,
 } from "./extractor/type-extractor.js";
 export {
   collectDeclaredTypeNames,
@@ -61,7 +45,6 @@ export {
   buildScalarMappingTable,
   createRecordedScalarMappingTable,
   isScalarMappingTableUnread,
-  type RecordedScalarMappingTable,
   type ScalarBaseTypeMappingTable,
 } from "./mapper/scalar-base-type-mapper.js";
 

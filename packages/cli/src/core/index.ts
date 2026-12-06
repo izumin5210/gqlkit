@@ -4,14 +4,7 @@ export type {
   Diagnostics,
   SourceLocation,
 } from "./diagnostics.js";
-export {
-  type EligibilityResult,
-  type FieldEligibilityKind,
-  type IsEligibleFieldParams,
-  isEligibleAsEnumValue,
-  isEligibleField,
-  type SkipReason,
-} from "./field-eligibility.js";
+export { isEligibleAsEnumValue, isEligibleField } from "./field-eligibility.js";
 export type {
   EnumValueInfo,
   FieldInfo,
@@ -19,10 +12,7 @@ export type {
   GraphQLTypeInfo,
   GraphQLTypeKind,
 } from "./graphql-types.js";
-export {
-  type CollectTransitiveInterfacesParams,
-  collectTransitiveInterfaces,
-} from "./interface-hierarchy.js";
+export { collectTransitiveInterfaces } from "./interface-hierarchy.js";
 export type {
   DeprecationInfo,
   DirectiveArgument,
@@ -57,9 +47,7 @@ export type {
   InlineEnumMemberInfo,
   InlineObjectMember,
   PropertyDef,
-  ScalarTypeInfo,
   TSTypeReference,
-  TSTypeReferenceKind,
 } from "./ts-types.js";
 export {
   APOLLO_FEDERATION_DIRECTIVES,
