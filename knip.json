@@ -4,37 +4,18 @@
     "interface": true,
     "type": true
   },
-  "tags": [
-    "-lintignore"
-  ],
+  "tags": ["-lintignore"],
   "workspaces": {
     "packages/cli": {
-      "entry": [
-        "src/testing/bench/{main,compare,refs,run-case}.ts"
-      ],
-      "ignoreFiles": [
-        "src/**/testdata/**"
-      ],
-      "ignoreDependencies": [
-        "@gqlkit-ts/runtime"
-      ]
+      "entry": ["src/testing/bench/{main,compare,refs,run-case}.ts"],
+      "ignoreFiles": ["src/**/testdata/**"],
+      "ignoreDependencies": ["@gqlkit-ts/runtime"]
     },
     "packages/docs-content": {
-      "ignoreFiles": [
-        "content/**"
-      ]
+      "ignoreFiles": ["content/**"]
     }
   },
-  "ignoreWorkspaces": [
-    "examples/*",
-    "packages/docs"
-  ],
-  "ignoreDependencies": [
-    "graphql",
-    "graphql-v16",
-    "tsx"
-  ],
-  "ignoreBinaries": [
-    "prisma"
-  ]
+  "ignoreWorkspaces": ["examples/*", "packages/docs"],
+  "ignoreDependencies": ["graphql", "graphql-v16", "tsx"],
+  "ignoreBinaries": ["prisma"]
 }
