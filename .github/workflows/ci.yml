@@ -14,7 +14,7 @@ jobs:
           - name: format-and-lint
             run: pnpm check
           - name: typecheck
-            run: pnpm build && pnpm typecheck
+            run: pnpm build && pnpm typecheck && pnpm typecheck:graphql-v16
           - name: gen
             run: pnpm build && pnpm -r gen
           - name: knip
@@ -79,8 +79,8 @@ jobs:
 
   # The catalog's graphql is 17; graphql 16.9.0, the floor of the packages'
   # peer range, is installed alongside it as `graphql-v16`. This job runs the
-  # tests and the typecheck with `graphql` aliased to it, which keeps graphql
-  # 16 supported.
+  # tests with `graphql` aliased to it, which keeps graphql 16 supported.
+  # The typecheck against graphql 16 runs in the typecheck job above.
   test-graphql-lowest:
     runs-on: ubuntu-latest
     name: test / graphql 16.9.0
@@ -99,8 +99,6 @@ jobs:
         run: |
           pnpm build
           pnpm test:graphql-v16
-      - name: typecheck
-        run: pnpm typecheck:graphql-v16
 
   status-check:
     runs-on: ubuntu-latest
