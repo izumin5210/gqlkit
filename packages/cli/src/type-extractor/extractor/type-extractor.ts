@@ -266,15 +266,13 @@ export async function extractFieldsFromType(
       if (defaultValueResult.defaultValue) {
         defaultValue = defaultValueResult.defaultValue;
       }
-      if (defaultValueResult.errors.length > 0) {
-        for (const error of defaultValueResult.errors) {
-          diagnostics.push({
-            code: error.code,
-            message: `${diagnosticLabel} '${propName}': ${error.message}`,
-            severity: "warning",
-            location: getSourceLocationFromNode(declaration),
-          });
-        }
+      for (const error of defaultValueResult.errors) {
+        diagnostics.push({
+          code: error.code,
+          message: `${diagnosticLabel} '${propName}': ${error.message}`,
+          severity: "warning",
+          location: getSourceLocationFromNode(declaration),
+        });
       }
 
       // Check if the original type is nullable before unwrapping
