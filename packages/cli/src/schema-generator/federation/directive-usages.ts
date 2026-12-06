@@ -2,8 +2,11 @@ import {
   type FieldNode,
   GraphQLError,
   Kind,
+  Lexer,
   parse,
   type SelectionSetNode,
+  Source,
+  TokenKind,
 } from "graphql";
 import type { ResolvedFederationConfig } from "../../config-loader/index.js";
 import {
@@ -253,6 +256,29 @@ function checkKeySelectionSet(params: CheckSelectionSetParams): void {
 }
 
 /**
+ * graphql 17's parser accepts `{}` while graphql 16's rejects it, so empty
+ * selection sets are found from tokens to reject them the same way under both.
+ */
+function hasEmptySelectionSet(source: string): boolean {
+  const lexer = new Lexer(new Source(source));
+  let previous = lexer.token;
+  for (
+    let token = lexer.advance();
+    token.kind !== TokenKind.EOF;
+    token = lexer.advance()
+  ) {
+    if (
+      previous.kind === TokenKind.BRACE_L &&
+      token.kind === TokenKind.BRACE_R
+    ) {
+      return true;
+    }
+    previous = token;
+  }
+  return false;
+}
+
+/**
  * Checks a key's `fields` against the type it is declared on, so that a key
  * that names a missing field fails generation instead of composition.
  */
@@ -261,9 +287,13 @@ function checkKeyFields(
   typeName: string,
   types: ReadonlyMap<string, OutputTypeInfo>,
 ): string[] {
+  const source = `{${fields}}`;
   let selectionSet: SelectionSetNode;
   try {
-    const document = parse(`{${fields}}`, { noLocation: true });
+    if (hasEmptySelectionSet(source)) {
+      return ["it has an empty selection set"];
+    }
+    const document = parse(source, { noLocation: true });
     const operation = document.definitions[0];
     if (
       document.definitions.length !== 1 ||

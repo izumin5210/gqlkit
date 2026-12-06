@@ -1,7 +1,14 @@
-import { access, unlink } from "node:fs/promises";
+import { access, readFile, unlink } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { buildASTSchema, type DocumentNode, parse } from "graphql";
+import {
+  assertValidSchema,
+  buildASTSchema,
+  type DocumentNode,
+  parse,
+  print,
+  versionInfo,
+} from "graphql";
 import { describe, expect, it } from "vitest";
 import {
   findGeneratedFile,
@@ -40,11 +47,6 @@ async function assertFileNotExists(
   }
 }
 
-/**
- * Cases whose generated schema graphql-js rejects because of bugs not fixed
- * yet. Each stays here only while it still fails to build, so a fix has to
- * remove it.
- */
 /** Reads the DocumentNode literal out of a generated typeDefs.ts. */
 function parseTypeDefsCode(code: string): DocumentNode {
   const start = code.indexOf("= {") + 2;
@@ -52,6 +54,18 @@ function parseTypeDefsCode(code: string): DocumentNode {
   return JSON.parse(code.slice(start, end)) as DocumentNode;
 }
 
+/**
+ * Golden schemas are printed by graphql 17, whose printer lays out object and
+ * list values differently from graphql 16's. Under graphql 16, schemas are
+ * compared after both are reprinted by the installed printer.
+ */
+const printsGoldenSchemaLayout = versionInfo.major >= 17;
+
+/**
+ * Cases whose generated schema graphql-js rejects because of bugs not fixed
+ * yet. Each stays here only while it still fails to build or validate, so a
+ * fix has to remove it.
+ */
 const casesWithKnownInvalidSchema: ReadonlySet<string> = new Set([
   // Object types used as argument or input field types (#411).
   "default-value-complex",
@@ -91,9 +105,13 @@ describe("Golden File Tests", async () => {
           );
           expect(schemaGraphql).toBeDefined();
           expect(() => parse(schemaGraphql!)).not.toThrow();
-          await expect(schemaGraphql).toMatchFileSnapshot(
-            resolve(caseDir, output.schemaPath),
-          );
+          const schemaPath = resolve(caseDir, output.schemaPath);
+          if (printsGoldenSchemaLayout) {
+            await expect(schemaGraphql).toMatchFileSnapshot(schemaPath);
+          } else {
+            const golden = await readFile(schemaPath, "utf-8");
+            expect(print(parse(schemaGraphql!))).toBe(print(parse(golden)));
+          }
           // Golden snapshots only compare text, so check that the output also
           // forms a schema that graphql-js accepts. A federation subgraph's
           // SDL leaves out the federation directive definitions, which
@@ -107,8 +125,10 @@ describe("Golden File Tests", async () => {
                 : parseTypeDefsCode(typeDefsTs ?? ""),
             );
           if (casesWithKnownInvalidSchema.has(caseName)) {
+            // graphql 16 rejects these schemas while building them, graphql 17
+            // only when validating them.
             expect(
-              buildSchema,
+              () => assertValidSchema(buildSchema()),
               `${caseName} now builds; remove it from casesWithKnownInvalidSchema`,
             ).toThrow();
           } else {
