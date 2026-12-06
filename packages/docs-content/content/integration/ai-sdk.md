@@ -112,11 +112,13 @@ export type ChatStreamChunk = InferUIMessageChunk<AppMessage>;
 export const chatStream = defineSubscription<
   { prompt: string },
   ChatStreamChunk
->(async (_root, args, ctx) => {
+>(async function* (_root, args, ctx) {
   const result = streamText({ model: ctx.model, prompt: args.prompt, tools });
-  return result.toUIMessageStream<AppMessage>();
+  yield* result.toUIMessageStream<AppMessage>();
 });
 ```
+
+The resolver is an async generator because AI SDK streams can be iterated only once, while graphql 17's `subscribe` requests the source stream's iterator more than once. Returning the stream itself works only with graphql 16.
 
 ### Assembled Message (progressive updates)
 
@@ -130,9 +132,9 @@ import { defineSubscription } from "../gqlkit.js";
 import type { Message } from "./message.js";
 
 export const chat = defineSubscription<{ prompt: string }, Message>(
-  async (_root, args, ctx) => {
+  async function* (_root, args, ctx) {
     const result = streamText({ model: ctx.model, prompt: args.prompt, tools });
-    return readUIMessageStream<AppMessage>({
+    yield* readUIMessageStream<AppMessage>({
       stream: result.toUIMessageStream(),
     });
   },
