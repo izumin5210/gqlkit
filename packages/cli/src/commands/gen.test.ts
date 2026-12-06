@@ -1,5 +1,5 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
-import { join } from "node:path";
+import { dirname, join, relative } from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createTempDir, removeTempDir } from "../testing/temp-dir.js";
 import { runGenCommand } from "./gen.js";
@@ -127,10 +127,18 @@ describe("gen command", () => {
         "utf-8",
       );
 
+      // chdir into the parent of testDir, never testDir itself: gen spawns a
+      // tsc child that inherits the process cwd and can still be exiting when
+      // runGenCommand resolves, and Windows refuses to remove a directory that
+      // is any live process's cwd (EBUSY in afterEach).
+      const anchorDir = dirname(testDir);
       const originalCwd = process.cwd();
-      process.chdir(testDir);
+      process.chdir(anchorDir);
       try {
-        const result = await runGenCommand({ cwd: "proj", configPath: null });
+        const result = await runGenCommand({
+          cwd: relative(anchorDir, projectDir),
+          configPath: null,
+        });
 
         expect(result.exitCode).toBe(0);
       } finally {
