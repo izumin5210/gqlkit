@@ -41,7 +41,8 @@
   "scripts": {
     "build": "tsc --build",
     "test": "pnpm -w vitest run --project=runtime --typecheck",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "typecheck:graphql-v16": "tsc -p tsconfig.graphql-v16.json"
   },
   "peerDependencies": {
     "graphql": "^16.9.0 || ^17.0.0"

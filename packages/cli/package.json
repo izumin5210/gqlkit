@@ -45,7 +45,8 @@
     "bench:compare": "tsc --build && node dist/testing/bench/compare.js",
     "bench:refs": "tsc --build && node dist/testing/bench/refs.js",
     "test": "pnpm -w vitest run --project=cli --typecheck",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "typecheck:graphql-v16": "tsc -p tsconfig.graphql-v16.json"
   },
   "dependencies": {
     "gunshi": "^0.29.0",
