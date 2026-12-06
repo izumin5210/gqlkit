@@ -275,6 +275,12 @@ async function collectTypeNamesStep(
   if (ctx.aborted || !ctx.program || !ctx.checker) return ctx;
 
   const { program, checker } = ctx;
+  const declarationSourceFiles = (
+    await Promise.all(
+      ctx.sourceFiles.map((file) => program.getSourceFile(file)),
+    )
+  ).filter((sf) => sf !== undefined);
+
   const result =
     sliceExtraction !== null
       ? await sliceExtraction.collectTypeNames({ program, checker })
@@ -287,14 +293,7 @@ async function collectTypeNamesStep(
             }),
             // Type extraction walks the declarations next; their facts
             // travel alongside the collection's own queries.
-            prefetchDeclarationFacts(
-              checker,
-              (
-                await Promise.all(
-                  ctx.sourceFiles.map((file) => program.getSourceFile(file)),
-                )
-              ).filter((sf) => sf !== undefined),
-            ),
+            prefetchDeclarationFacts(checker, declarationSourceFiles),
           ])
         )[0];
 
