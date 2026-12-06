@@ -27,6 +27,7 @@
     "@vitest/coverage-v8": "5.1.2",
     "dependency-cruiser": "18.9.0",
     "graphql": "catalog:",
+    "graphql-v16": "npm:graphql@16.9.0",
     "knip": "6.50.0",
     "lefthook": "2.2.4",
     "oxfmt": "0.77.0",
