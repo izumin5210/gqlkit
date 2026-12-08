@@ -30,7 +30,7 @@
     "dependency-cruiser": "18.9.0",
     "graphql": "catalog:",
     "graphql-v16": "npm:graphql@16.9.0",
-    "knip": "6.51.1",
+    "knip": "6.52.0",
     "lefthook": "2.3.1",
     "oxfmt": "0.81.0",
     "oxlint": "1.96.0",
