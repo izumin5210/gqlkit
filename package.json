@@ -1,7 +1,7 @@
 {
   "name": "gqlkit",
   "private": true,
-  "packageManager": "pnpm@12.27.0",
+  "packageManager": "pnpm@12.28.0",
   "scripts": {
     "prepare": "lefthook install",
     "build": "pnpm -r build",
