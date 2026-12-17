@@ -31,7 +31,7 @@
     "graphql": "catalog:",
     "graphql-v16": "npm:graphql@16.9.0",
     "knip": "6.56.0",
-    "lefthook": "2.3.2",
+    "lefthook": "2.3.3",
     "oxfmt": "0.81.0",
     "oxlint": "1.97.0",
     "oxlint-tsgolint": "7.0.2009",
