@@ -1,4 +1,4 @@
-import type { GqlInterface, NoArgs } from "@gqlkit-ts/runtime";
+import type { GqlDirective, GqlInterface, NoArgs } from "@gqlkit-ts/runtime";
 import { defineField, defineQuery } from "../gqlkit.js";
 
 export interface Task {
@@ -16,6 +16,12 @@ export type Entry = Task | Comment;
 export type Node = GqlInterface<{
   id: string;
 }>;
+
+export type OwnedDirective<TArgs extends { by: Task }> = GqlDirective<
+  "owned",
+  TArgs,
+  "FIELD_DEFINITION"
+>;
 
 export interface FilterInput {
   task: Task;

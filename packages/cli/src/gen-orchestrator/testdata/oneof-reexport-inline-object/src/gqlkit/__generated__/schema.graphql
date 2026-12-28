@@ -2,7 +2,6 @@
 
 """Defined in: src/gqlkit/schema/types.ts"""
 type Task {
-  action: PendingActionInput
   id: String!
 }
 
@@ -14,4 +13,10 @@ Defined in: src/gqlkit/schema/types.ts
 input PendingActionInput @oneOf {
   approve: String
   reject: String
+}
+
+"""Defined in: src/gqlkit/schema/types.ts"""
+input UpdateTaskInput {
+  action: PendingActionInput
+  id: String!
 }
