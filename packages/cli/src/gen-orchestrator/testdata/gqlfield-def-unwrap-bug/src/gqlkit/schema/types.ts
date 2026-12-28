@@ -1,17 +1,17 @@
 import type { GqlField, Int, NoArgs } from "@gqlkit-ts/runtime";
 import { defineQuery } from "../gqlkit.js";
 
-// Bug 1: Type reference (NestedConfig) should resolve to actual type name, not __type
-export type NestedConfig = {
+// Bug 1: Type reference (NestedConfigInput) should resolve to actual type name, not __type
+export type NestedConfigInput = {
   enabled: boolean;
   value: Int;
 };
 
 // Bug 2: Array type (Int[]) should preserve list wrapper, not flatten to scalar
 export type SettingsInput = {
-  // Bug 1: config should be NestedConfig!, but resolves to __type!
+  // Bug 1: config should be NestedConfigInput!, but resolves to __type!
   config: GqlField<
-    NestedConfig,
+    NestedConfigInput,
     { defaultValue: { enabled: true; value: 100 } }
   >;
   // Bug 2: limits should be [Int!]!, but resolves to Int!
@@ -19,23 +19,21 @@ export type SettingsInput = {
 };
 
 // Additional test case: array of type references
-export type Tag = {
+export type TagInput = {
   name: string;
 };
 
 export type AdvancedInput = {
-  // Bug 1 + Bug 2 combined: should be [Tag!]!
-  tags: GqlField<Tag[], { defaultValue: [{ name: "default" }] }>;
+  // Bug 1 + Bug 2 combined: should be [TagInput!]!
+  tags: GqlField<TagInput[], { defaultValue: [{ name: "default" }] }>;
 };
 
 export type Settings = {
   name: string;
-  config: NestedConfig;
 };
 
 export const settings = defineQuery<SettingsInput, Settings>(() => ({
   name: "test",
-  config: { enabled: true, value: 0 },
 }));
 
 export const advanced = defineQuery<AdvancedInput, string>(() => "result");
