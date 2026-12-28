@@ -14,6 +14,7 @@ const yoga = createYoga<Record<string, never>, Context>({
   schema,
   context: () => ({ model: openai("gpt-5-mini") }),
 });
+// oxlint-disable-next-line typescript/no-misused-promises -- yoga handles request errors itself, so node:http can ignore the returned promise
 const server = createServer(yoga);
 
 server.listen(4000, () => {

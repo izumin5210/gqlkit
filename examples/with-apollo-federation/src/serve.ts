@@ -15,6 +15,7 @@ export async function serve(
   context: Record<string, unknown>,
 ): Promise<RunningServer> {
   const yoga = createYoga({ schema, logging: false, context });
+  // oxlint-disable-next-line typescript/no-misused-promises -- yoga handles request errors itself, so node:http can ignore the returned promise
   const server = createServer(yoga);
   await new Promise<void>((resolve) => server.listen(port, resolve));
   const address = server.address() as AddressInfo;
