@@ -27,6 +27,39 @@ input CreateUserInput {
 }
 ```
 
+## Input and Output Positions
+
+GraphQL does not allow an input type where a value is returned, nor an object type, interface, or union where a value is received. `gqlkit gen` fails with an error when a type is used in the wrong position:
+
+| Error | Cause |
+|-------|-------|
+| `INPUT_TYPE_IN_OUTPUT` | An object or interface field, a resolver's return type, or a union member is an input type |
+| `OUTPUT_TYPE_IN_INPUT` | An argument or an input field is an object type, interface, or union |
+
+To use the same shape in both positions, define a type for each:
+
+```typescript
+export interface Address {
+  city: string;
+}
+
+export interface AddressInput {
+  city: string;
+}
+
+export interface User {
+  id: string;
+  address: Address;
+}
+
+export interface UpdateUserInput {
+  id: string;
+  address: AddressInput;
+}
+```
+
+Scalars and enums can be used in both positions.
+
 ## Inline Objects
 
 Input types can use inline object literals for nested structures. gqlkit automatically generates Input Object types with the naming convention `{ParentTypeNameWithoutInputSuffix}{PascalCaseFieldName}Input`:
@@ -241,7 +274,7 @@ export type Status = "ACTIVE" | "INACTIVE" | "PENDING";
 
 export type Priority = "LOW" | "MEDIUM" | "HIGH";
 
-export type NestedConfig = {
+export type NestedConfigInput = {
   enabled: boolean;
   value: Int;
 };
@@ -253,7 +286,7 @@ export type FilterInput = {
 };
 
 export type SettingsInput = {
-  config: GqlField<NestedConfig, { defaultValue: { enabled: true; value: 100 } }>;
+  config: GqlField<NestedConfigInput, { defaultValue: { enabled: true; value: 100 } }>;
   limits: GqlField<Int[], { defaultValue: [10, 20, 30] }>;
 };
 ```
@@ -268,7 +301,7 @@ input FilterInput {
 }
 
 input SettingsInput {
-  config: NestedConfig! = {enabled: true, value: 100}
+  config: NestedConfigInput! = {enabled: true, value: 100}
   limits: [Int!]! = [10, 20, 30]
 }
 ```
