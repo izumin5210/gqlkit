@@ -23,8 +23,7 @@ const yoga = createYoga({
     pubsub,
   }),
 });
-// oxlint-disable-next-line typescript/no-misused-promises -- yoga handles request errors itself, so node:http can ignore the returned promise
-const server = createServer(yoga);
+const server = createServer(yoga.requestListener);
 
 server.listen(4000, () => {
   console.log("Server is running on http://localhost:4000/graphql");
