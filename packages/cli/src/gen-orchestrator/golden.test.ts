@@ -2,11 +2,11 @@ import { access, readFile, unlink } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
-  assertValidSchema,
   buildASTSchema,
   type DocumentNode,
   parse,
   print,
+  validateSchema,
   versionInfo,
 } from "graphql";
 import { describe, expect, it } from "vitest";
@@ -62,15 +62,19 @@ function parseTypeDefsCode(code: string): DocumentNode {
 const printsGoldenSchemaLayout = versionInfo.major >= 17;
 
 /**
- * Cases whose generated schema graphql-js rejects because of bugs not fixed
- * yet. Each stays here only while it still fails to build or validate, so a
- * fix has to remove it.
+ * Many cases cover types only and define no query, which graphql-js rejects
+ * but gqlkit allows: the schema may be merged with one that has queries.
  */
-const casesWithKnownInvalidSchema: ReadonlySet<string> = new Set([
-  // Object types used as argument or input field types (#411).
-  "default-value-complex",
-  "gqlfield-def-unwrap-bug",
+const allowedSchemaErrors: ReadonlySet<string> = new Set([
+  "Query root type must be provided.",
+  "Type Query must define one or more fields.",
 ]);
+
+function collectSchemaErrors(document: DocumentNode): string[] {
+  return validateSchema(buildASTSchema(document))
+    .map((error) => error.message)
+    .filter((message) => !allowedSchemaErrors.has(message));
+}
 
 describe("Golden File Tests", async () => {
   const caseNames = await listGoldenCaseNames(testdataDir);
@@ -118,22 +122,13 @@ describe("Golden File Tests", async () => {
           // composition knows from the linked specs; typeDefs is the
           // document the subgraph executes.
           const typeDefsTs = findGeneratedFile(result.files, "typeDefs.ts");
-          const buildSchema = () =>
-            buildASTSchema(
+          expect(
+            collectSchemaErrors(
               goldenCase.generationConfig.federation === null
                 ? parse(schemaGraphql ?? "")
                 : parseTypeDefsCode(typeDefsTs ?? ""),
-            );
-          if (casesWithKnownInvalidSchema.has(caseName)) {
-            // graphql 16 rejects these schemas while building them, graphql 17
-            // only when validating them.
-            expect(
-              () => assertValidSchema(buildSchema()),
-              `${caseName} now builds; remove it from casesWithKnownInvalidSchema`,
-            ).toThrow();
-          } else {
-            expect(buildSchema).not.toThrow();
-          }
+            ),
+          ).toEqual([]);
         }
         if (output.resolversPath !== null) {
           const resolversTs = findGeneratedFile(result.files, "resolvers.ts");

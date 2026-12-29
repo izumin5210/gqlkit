@@ -1,0 +1,92 @@
+[
+  {
+    "code": "UNSUPPORTED_SYNTAX",
+    "message": "Generic type 'OwnedDirective' is not supported. Consider using a concrete type instead.",
+    "severity": "warning",
+    "location": {
+      "file": "src/gqlkit/schema/types.ts",
+      "line": 20,
+      "column": 1
+    }
+  },
+  {
+    "code": "OUTPUT_TYPE_IN_INPUT",
+    "message": "Field 'FilterNestedInput.task' uses object type 'Task', which is not allowed for arguments and input fields. Use an input type, whose name ends with 'Input'.",
+    "severity": "error",
+    "location": {
+      "file": "src/gqlkit/schema/types.ts",
+      "line": 30,
+      "column": 3
+    }
+  },
+  {
+    "code": "OUTPUT_TYPE_IN_INPUT",
+    "message": "Field 'ByInlineInlineInput.task' uses object type 'Task', which is not allowed for arguments and input fields. Use an input type, whose name ends with 'Input'.",
+    "severity": "error",
+    "location": {
+      "file": "src/gqlkit/schema/types.ts",
+      "line": 41,
+      "column": 14
+    }
+  },
+  {
+    "code": "OUTPUT_TYPE_IN_INPUT",
+    "message": "Field 'FilterInput.task' uses object type 'Task', which is not allowed for arguments and input fields. Use an input type, whose name ends with 'Input'.",
+    "severity": "error",
+    "location": {
+      "file": "src/gqlkit/schema/types.ts",
+      "line": 27,
+      "column": 3
+    }
+  },
+  {
+    "code": "OUTPUT_TYPE_IN_INPUT",
+    "message": "Field 'FilterInput.entries' uses union type 'Entry', which is not allowed for arguments and input fields. Use an input type, whose name ends with 'Input'.",
+    "severity": "error",
+    "location": {
+      "file": "src/gqlkit/schema/types.ts",
+      "line": 28,
+      "column": 3
+    }
+  },
+  {
+    "code": "OUTPUT_TYPE_IN_INPUT",
+    "message": "Field 'FilterInput.node' uses interface type 'Node', which is not allowed for arguments and input fields. Use an input type, whose name ends with 'Input'.",
+    "severity": "error",
+    "location": {
+      "file": "src/gqlkit/schema/types.ts",
+      "line": 29,
+      "column": 3
+    }
+  },
+  {
+    "code": "OUTPUT_TYPE_IN_INPUT",
+    "message": "Argument 'tasks' of 'Query.byTasks' uses object type 'Task', which is not allowed for arguments and input fields. Use an input type, whose name ends with 'Input'.",
+    "severity": "error",
+    "location": {
+      "file": "src/gqlkit/schema/types.ts",
+      "line": 39,
+      "column": 14
+    }
+  },
+  {
+    "code": "OUTPUT_TYPE_IN_INPUT",
+    "message": "Argument 'entry' of 'Task.related' uses union type 'Entry', which is not allowed for arguments and input fields. Use an input type, whose name ends with 'Input'.",
+    "severity": "error",
+    "location": {
+      "file": "src/gqlkit/schema/types.ts",
+      "line": 45,
+      "column": 14
+    }
+  },
+  {
+    "code": "OUTPUT_TYPE_IN_INPUT",
+    "message": "Argument 'by' of '@owned' uses object type 'Task', which is not allowed for arguments and input fields. Use an input type, whose name ends with 'Input'.",
+    "severity": "error",
+    "location": {
+      "file": "src/gqlkit/schema/types.ts",
+      "line": 20,
+      "column": 1
+    }
+  }
+]

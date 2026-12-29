@@ -1,0 +1,102 @@
+[
+  {
+    "code": "INPUT_TYPE_IN_OUTPUT",
+    "message": "Field 'TaskDetail.action' uses input type 'ActionInput', which is only allowed for arguments and input fields. Use a type whose name does not end with 'Input'.",
+    "severity": "error",
+    "location": {
+      "file": "src/gqlkit/schema/types.ts",
+      "line": 18,
+      "column": 3
+    }
+  },
+  {
+    "code": "INPUT_TYPE_IN_OUTPUT",
+    "message": "Union 'InlineUnionPayload' uses input type 'ActionInput', which is only allowed for arguments and input fields. Use a type whose name does not end with 'Input'.",
+    "severity": "error",
+    "location": {
+      "file": "src/gqlkit/schema/types.ts",
+      "line": 42,
+      "column": 14
+    }
+  },
+  {
+    "code": "INPUT_TYPE_IN_OUTPUT",
+    "message": "Field 'Inline.action' uses input type 'ActionInput', which is only allowed for arguments and input fields. Use a type whose name does not end with 'Input'.",
+    "severity": "error",
+    "location": {
+      "file": "src/gqlkit/schema/types.ts",
+      "line": 1,
+      "column": 1
+    }
+  },
+  {
+    "code": "INPUT_TYPE_IN_OUTPUT",
+    "message": "Field 'Task.action' uses input type 'ActionInput', which is only allowed for arguments and input fields. Use a type whose name does not end with 'Input'.",
+    "severity": "error",
+    "location": {
+      "file": "src/gqlkit/schema/types.ts",
+      "line": 15,
+      "column": 3
+    }
+  },
+  {
+    "code": "INPUT_TYPE_IN_OUTPUT",
+    "message": "Field 'Task.history' uses input type 'ActionInput', which is only allowed for arguments and input fields. Use a type whose name does not end with 'Input'.",
+    "severity": "error",
+    "location": {
+      "file": "src/gqlkit/schema/types.ts",
+      "line": 16,
+      "column": 3
+    }
+  },
+  {
+    "code": "INPUT_TYPE_IN_OUTPUT",
+    "message": "Field 'Task.decision' uses input type 'DecisionInput', which is only allowed for arguments and input fields. Use a type whose name does not end with 'Input'.",
+    "severity": "error",
+    "location": {
+      "file": "src/gqlkit/schema/types.ts",
+      "line": 17,
+      "column": 3
+    }
+  },
+  {
+    "code": "INPUT_TYPE_IN_OUTPUT",
+    "message": "Field 'Actionable.action' uses input type 'ActionInput', which is only allowed for arguments and input fields. Use a type whose name does not end with 'Input'.",
+    "severity": "error",
+    "location": {
+      "file": "src/gqlkit/schema/types.ts",
+      "line": 24,
+      "column": 3
+    }
+  },
+  {
+    "code": "INPUT_TYPE_IN_OUTPUT",
+    "message": "Union 'NamedUnion' uses input type 'ActionInput', which is only allowed for arguments and input fields. Use a type whose name does not end with 'Input'.",
+    "severity": "error",
+    "location": {
+      "file": "src/gqlkit/schema/types.ts",
+      "line": 27,
+      "column": 1
+    }
+  },
+  {
+    "code": "INPUT_TYPE_IN_OUTPUT",
+    "message": "Field 'Query.actions' uses input type 'ActionInput', which is only allowed for arguments and input fields. Use a type whose name does not end with 'Input'.",
+    "severity": "error",
+    "location": {
+      "file": "src/gqlkit/schema/types.ts",
+      "line": 36,
+      "column": 14
+    }
+  },
+  {
+    "code": "INPUT_TYPE_IN_OUTPUT",
+    "message": "Field 'Task.lastAction' uses input type 'ActionInput', which is only allowed for arguments and input fields. Use a type whose name does not end with 'Input'.",
+    "severity": "error",
+    "location": {
+      "file": "src/gqlkit/schema/types.ts",
+      "line": 38,
+      "column": 14
+    }
+  }
+]

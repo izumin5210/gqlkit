@@ -5,7 +5,7 @@ export type Status = "ACTIVE" | "INACTIVE" | "PENDING";
 
 export type Priority = "LOW" | "MEDIUM" | "HIGH";
 
-export type NestedConfig = {
+export type NestedConfigInput = {
   enabled: boolean;
   value: Int;
 };
@@ -18,7 +18,7 @@ export type FilterInput = {
 
 export type SettingsInput = {
   config: GqlField<
-    NestedConfig,
+    NestedConfigInput,
     { defaultValue: { enabled: true; value: 100 } }
   >;
   limits: GqlField<Int[], { defaultValue: [10, 20, 30] }>;
@@ -36,9 +36,6 @@ export type Task = {
 
 export const tasks = defineQuery<FilterInput, Task[]>(() => []);
 
-export const settings = defineQuery<SettingsInput, NestedConfig>(() => ({
-  enabled: true,
-  value: 0,
-}));
+export const settings = defineQuery<SettingsInput, string>(() => "result");
 
 export const advanced = defineQuery<AdvancedInput, string>(() => "result");
