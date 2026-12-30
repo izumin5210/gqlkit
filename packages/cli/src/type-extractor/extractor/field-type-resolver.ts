@@ -500,10 +500,12 @@ async function resolveFieldTypeInternal(
     }
 
     if (nonNullTypes.length === 1) {
+      // An optional property adds undefined to the checked type only.
+      // Its annotation still describes the non-null member.
       const nonNullTypeNode =
         typeNode && isUnionTypeNode(typeNode)
           ? findNonNullTypeNode(typeNode)
-          : undefined;
+          : typeNode;
 
       const innerResult = await resolveFieldTypeInternal(
         nonNullTypes[0]!,
@@ -540,8 +542,9 @@ async function resolveFieldTypeInternal(
     if (arrayNode && isArrayTypeNode(arrayNode)) {
       elementTypeNode = arrayNode.elementType;
     } else if (arrayNode && isTypeReferenceNode(arrayNode)) {
-      const name = getTypeNameFromNode(arrayNode);
-      if (name === "Array" || name === "ReadonlyArray") {
+      // An alias named Array can transform its argument before forming a list.
+      const declared = await checker.getSymbolAtLocation(arrayNode.typeName);
+      if (declared && declared === (await checker.getSymbolOfType(type))) {
         elementTypeNode = arrayNode.typeArguments?.[0];
       }
     }

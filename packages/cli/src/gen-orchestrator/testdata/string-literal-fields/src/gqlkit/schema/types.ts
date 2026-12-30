@@ -2,6 +2,7 @@ export type Channel = "email";
 
 export type StatusEvent = {
   channel: Channel;
+  fallbacks?: Array<Channel>;
   history: readonly Channel[];
   alternatives: ReadonlyArray<Channel>;
   code: "success" | "failure"; // already handled as inline enum

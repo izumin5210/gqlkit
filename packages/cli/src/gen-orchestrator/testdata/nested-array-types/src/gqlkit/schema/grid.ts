@@ -3,6 +3,9 @@ import { defineField, defineQuery, defineResolveType } from "../gqlkit.js";
 
 export type Cell = { value: string };
 
+// This local Array projects cell values and adds two list levels.
+type Array<T extends Cell> = T["value"][][];
+
 export type Shape = GqlInterface<{
   /** Implementations may narrow every nullable level of a nested list */
   points: ((number | null)[] | null)[] | null;
@@ -15,6 +18,7 @@ export type Grid = GqlObject<
     rows: string[][];
     numbers: number[][];
     cells: Cell[][];
+    cellValues: Array<Cell>;
     nullableRows: (string | null)[][] | null;
     nullableInnerLists: (string[] | null)[];
     cubes: number[][][];
@@ -36,6 +40,7 @@ export const grid = defineQuery<NoArgs, Grid>(() => ({
   rows: [["a", "b"], ["c"]],
   numbers: [[1, 2], [3]],
   cells: [[{ value: "a" }]],
+  cellValues: [["a"]],
   nullableRows: [["a", null]],
   nullableInnerLists: [["a"], null],
   cubes: [[[1]]],

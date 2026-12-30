@@ -13,6 +13,7 @@ type StatusEvent {
   bigNumber: Float!
   channel: Channel!
   code: StatusEventCode!
+  fallbacks: [Channel!]
   history: [Channel!]!
   label: String!
   numericCode: Int!
