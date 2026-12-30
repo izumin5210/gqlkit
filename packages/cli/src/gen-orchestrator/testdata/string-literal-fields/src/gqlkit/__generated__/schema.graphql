@@ -9,9 +9,11 @@ type Query
 
 """Defined in: src/gqlkit/schema/types.ts"""
 type StatusEvent {
+  alternatives: [Channel!]!
   bigNumber: Float!
   channel: Channel!
   code: StatusEventCode!
+  history: [Channel!]!
   label: String!
   numericCode: Int!
   ratio: Float!
@@ -26,5 +28,5 @@ enum StatusEventCode {
 
 extend type Query {
   """Defined in: src/gqlkit/schema/query.ts"""
-  event: StatusEvent!
+  event(channels: [Channel!]!, raw: String!): StatusEvent!
 }

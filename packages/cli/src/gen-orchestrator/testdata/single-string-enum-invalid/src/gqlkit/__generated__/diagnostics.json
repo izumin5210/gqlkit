@@ -1,0 +1,32 @@
+[
+  {
+    "code": "INVALID_ENUM_MEMBER",
+    "message": "Enum 'InvalidStart' has no valid values. Enum member '0bad' converts to '0BAD' which is not a valid GraphQL identifier",
+    "severity": "error",
+    "location": {
+      "file": "src/gqlkit/schema/types.ts",
+      "line": 1,
+      "column": 1
+    }
+  },
+  {
+    "code": "INVALID_ENUM_MEMBER",
+    "message": "Enum 'Empty' has no valid values. Enum member '' converts to '' which is not a valid GraphQL identifier",
+    "severity": "error",
+    "location": {
+      "file": "src/gqlkit/schema/types.ts",
+      "line": 2,
+      "column": 1
+    }
+  },
+  {
+    "code": "INVALID_ENUM_MEMBER",
+    "message": "Enum 'Reserved' has no valid values. Enum member '__internal' converts to '__INTERNAL' which starts with '__' (reserved for GraphQL introspection)",
+    "severity": "error",
+    "location": {
+      "file": "src/gqlkit/schema/types.ts",
+      "line": 3,
+      "column": 1
+    }
+  }
+]

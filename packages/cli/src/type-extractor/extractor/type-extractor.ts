@@ -512,8 +512,8 @@ async function extractStringLiteralEnumMembers(
   const memberTsDoc = extractStringLiteralUnionMemberTsDoc(typeNode);
 
   for (const t of await getNonNullableTypes(type, checker)) {
-    if (t.flags & TypeFlags.StringLiteral) {
-      const value = (await checker.typeToString(t)).replace(/^"|"$/g, "");
+    if (t.isStringLiteralType()) {
+      const value = t.value;
       const tsdocInfo = memberTsDoc.get(value);
       members.push({
         name: value,

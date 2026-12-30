@@ -4,6 +4,7 @@ import {
   isArrayTypeNode,
   isEnumDeclaration,
   isStringLiteral,
+  isTypeOperatorNode,
   isTypeReferenceNode,
   isUnionTypeNode,
 } from "typescript/ast/is";
@@ -190,6 +191,21 @@ async function tryReferenceFromTypeNode(
     (await isKnownSchemaType(typeName, nodeSymbol ?? undefined, ctx))
   ) {
     return createReferenceType({ name: typeName, nullable });
+  }
+
+  // A singleton literal loses its alias in the checked type. A renamed
+  // import still points to the declaration registered under its original name.
+  if (nodeSymbol && nodeSymbol.flags & SymbolFlags.Alias) {
+    const original = await resolveOriginalSymbol(nodeSymbol, ctx.checker);
+    if (
+      original.name !== typeName &&
+      (await isKnownSchemaType(original.name, original, ctx)) &&
+      (
+        await ctx.checker.getDeclaredTypeOfSymbol(original)
+      ).isStringLiteralType()
+    ) {
+      return createReferenceType({ name: original.name, nullable });
+    }
   }
   return null;
 }
@@ -515,8 +531,19 @@ async function resolveFieldTypeInternal(
     const elementType = typeArgs[0];
 
     let elementTypeNode: TypeNode | undefined;
-    if (typeNode && isArrayTypeNode(typeNode)) {
-      elementTypeNode = typeNode.elementType;
+    const arrayNode =
+      typeNode &&
+      isTypeOperatorNode(typeNode) &&
+      typeNode.operator === SyntaxKind.ReadonlyKeyword
+        ? typeNode.type
+        : typeNode;
+    if (arrayNode && isArrayTypeNode(arrayNode)) {
+      elementTypeNode = arrayNode.elementType;
+    } else if (arrayNode && isTypeReferenceNode(arrayNode)) {
+      const name = getTypeNameFromNode(arrayNode);
+      if (name === "Array" || name === "ReadonlyArray") {
+        elementTypeNode = arrayNode.typeArguments?.[0];
+      }
     }
 
     const elementResult = elementType
