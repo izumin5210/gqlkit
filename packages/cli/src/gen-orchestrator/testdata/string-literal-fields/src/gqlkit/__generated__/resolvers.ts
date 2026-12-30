@@ -8,6 +8,9 @@ export function createResolvers() {
       FAILURE: "failure",
       SUCCESS: "success",
     },
+    Channel: {
+      EMAIL: "email",
+    },
     Query: {
       event: Query$event,
     },
