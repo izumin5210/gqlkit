@@ -73,6 +73,15 @@ function convertEnumMembers(
 
     const eligibility = isEligibleAsEnumValue(convertedName, member.name);
     if (!eligibility.eligible) {
+      if (members.length === 1) {
+        diagnostics.push({
+          code: "INVALID_ENUM_MEMBER",
+          message: `Enum '${enumName}' has no valid values. ${eligibility.skipReason.message}`,
+          severity: "error",
+          location: enumLocation,
+        });
+        return { values, diagnostics, isNumeric, needsMapping, hasError: true };
+      }
       diagnostics.push({
         code: "SKIPPED_ENUM_VALUE",
         message: eligibility.skipReason!.message,

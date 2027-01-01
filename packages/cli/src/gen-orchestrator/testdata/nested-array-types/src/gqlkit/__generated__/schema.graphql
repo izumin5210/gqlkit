@@ -35,6 +35,7 @@ type Cell {
 """Defined in: src/gqlkit/schema/grid.ts"""
 type Grid implements Shape {
   cells: [[Cell!]!]!
+  cellValues: [[String!]!]!
   cubes: [[[Float!]!]!]!
   mixedCubes: [[[Float]]!]
   nullableInnerLists: [[String!]]!

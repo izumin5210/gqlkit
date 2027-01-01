@@ -71,7 +71,6 @@ import {
   isAnonymousObjectType,
   isExported,
   isNullableUnion,
-  isNullOrUndefined,
   type SymbolKey,
 } from "../../shared/typescript-utils.js";
 import type { ScalarMetadataInfo } from "../collector/scalar-collector.js";
@@ -498,27 +497,23 @@ function validateNumericEnumMembers(
   return diagnostics;
 }
 
-interface ExtractStringLiteralUnionMembersParams {
+interface ExtractStringLiteralEnumMembersParams {
   readonly type: Type;
   readonly typeNode: TypeNode | null;
   readonly checker: CheckerLoader;
 }
 
-async function extractStringLiteralUnionMembers(
-  params: ExtractStringLiteralUnionMembersParams,
+async function extractStringLiteralEnumMembers(
+  params: ExtractStringLiteralEnumMembersParams,
 ): Promise<ReadonlyArray<EnumMemberInfo>> {
   const { type, typeNode, checker } = params;
-  if (!type.isUnionType()) return [];
 
   const members: EnumMemberInfo[] = [];
   const memberTsDoc = extractStringLiteralUnionMemberTsDoc(typeNode);
 
-  for (const t of await checker.getTypesOfType(type)) {
-    if (isNullOrUndefined(t)) {
-      continue;
-    }
-    if (t.flags & TypeFlags.StringLiteral) {
-      const value = (await checker.typeToString(t)).replace(/^"|"$/g, "");
+  for (const t of await getNonNullableTypes(type, checker)) {
+    if (t.isStringLiteralType()) {
+      const value = t.value;
       const tsdocInfo = memberTsDoc.get(value);
       members.push({
         name: value,
@@ -596,12 +591,13 @@ async function determineTypeKind(
     return "enum";
   }
 
-  if (
-    declaration &&
-    isTypeAliasDeclaration(declaration) &&
-    (await isDefineInterfaceTypeAlias(declaration, checker))
-  ) {
-    return "graphqlInterface";
+  if (declaration && isTypeAliasDeclaration(declaration)) {
+    if (type.isStringLiteralType()) {
+      return "enum";
+    }
+    if (await isDefineInterfaceTypeAlias(declaration, checker)) {
+      return "graphqlInterface";
+    }
   }
 
   const unionKind = await determineTypeKindFromUnion(type, checker);
@@ -827,7 +823,7 @@ async function processDeclaredType(
     const enumMembers =
       declaration && isEnumDeclaration(declaration)
         ? await extractEnumMembers(declaration, checker)
-        : await extractStringLiteralUnionMembers({
+        : await extractStringLiteralEnumMembers({
             type,
             typeNode:
               declaration && isTypeAliasDeclaration(declaration)

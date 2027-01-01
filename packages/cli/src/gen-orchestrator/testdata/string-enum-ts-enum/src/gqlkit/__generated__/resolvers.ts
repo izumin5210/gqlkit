@@ -7,5 +7,11 @@ export function createResolvers() {
       INACTIVE: "inactive",
       PENDING_REVIEW: "pendingReview",
     },
+    Channel: {
+      EMAIL: "email",
+    },
+    ActiveStatus: {
+      ACTIVE: "active",
+    },
   };
 }

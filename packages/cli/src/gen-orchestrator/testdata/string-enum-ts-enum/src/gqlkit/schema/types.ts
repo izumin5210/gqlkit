@@ -15,3 +15,10 @@ export interface User {
   name: string;
   status: UserStatus;
 }
+
+enum Medium {
+  Email = "email",
+}
+
+export type Channel = Medium;
+export type ActiveStatus = UserStatus.Active;

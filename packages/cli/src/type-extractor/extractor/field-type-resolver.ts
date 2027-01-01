@@ -4,6 +4,7 @@ import {
   isArrayTypeNode,
   isEnumDeclaration,
   isStringLiteral,
+  isTypeOperatorNode,
   isTypeReferenceNode,
   isUnionTypeNode,
 } from "typescript/ast/is";
@@ -190,6 +191,21 @@ async function tryReferenceFromTypeNode(
     (await isKnownSchemaType(typeName, nodeSymbol ?? undefined, ctx))
   ) {
     return createReferenceType({ name: typeName, nullable });
+  }
+
+  // A singleton literal loses its alias in the checked type. A renamed
+  // import still points to the declaration registered under its original name.
+  if (nodeSymbol && nodeSymbol.flags & SymbolFlags.Alias) {
+    const original = await resolveOriginalSymbol(nodeSymbol, ctx.checker);
+    if (
+      original.name !== typeName &&
+      (await isKnownSchemaType(original.name, original, ctx)) &&
+      (
+        await ctx.checker.getDeclaredTypeOfSymbol(original)
+      ).isStringLiteralType()
+    ) {
+      return createReferenceType({ name: original.name, nullable });
+    }
   }
   return null;
 }
@@ -484,10 +500,12 @@ async function resolveFieldTypeInternal(
     }
 
     if (nonNullTypes.length === 1) {
+      // An optional property adds undefined to the checked type only.
+      // Its annotation still describes the non-null member.
       const nonNullTypeNode =
         typeNode && isUnionTypeNode(typeNode)
           ? findNonNullTypeNode(typeNode)
-          : undefined;
+          : typeNode;
 
       const innerResult = await resolveFieldTypeInternal(
         nonNullTypes[0]!,
@@ -515,8 +533,20 @@ async function resolveFieldTypeInternal(
     const elementType = typeArgs[0];
 
     let elementTypeNode: TypeNode | undefined;
-    if (typeNode && isArrayTypeNode(typeNode)) {
-      elementTypeNode = typeNode.elementType;
+    const arrayNode =
+      typeNode &&
+      isTypeOperatorNode(typeNode) &&
+      typeNode.operator === SyntaxKind.ReadonlyKeyword
+        ? typeNode.type
+        : typeNode;
+    if (arrayNode && isArrayTypeNode(arrayNode)) {
+      elementTypeNode = arrayNode.elementType;
+    } else if (arrayNode && isTypeReferenceNode(arrayNode)) {
+      // An alias named Array can transform its argument before forming a list.
+      const declared = await checker.getSymbolAtLocation(arrayNode.typeName);
+      if (declared && declared === (await checker.getSymbolOfType(type))) {
+        elementTypeNode = arrayNode.typeArguments?.[0];
+      }
     }
 
     const elementResult = elementType
