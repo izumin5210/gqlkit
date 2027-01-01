@@ -491,8 +491,8 @@ importers:
   packages/runtime:
     devDependencies:
       '@graphql-tools/schema':
-        specifier: 11.0.11
-        version: 11.0.11(graphql@17.2.0)
+        specifier: 11.0.12
+        version: 11.0.12(graphql@17.2.0)
       graphql:
         specifier: 'catalog:'
         version: 17.2.0
@@ -1513,8 +1513,8 @@ packages:
     peerDependencies:
       graphql: ^14.0.0 || ^15.0.0 || ^16.0.0 || ^17.0.0
 
-  '@graphql-tools/merge@10.0.11':
-    resolution: {integrity: sha512-kJgLsZ1V+DqInl7FR6zi7gtOYfOyNwCFASuBKitfBXygLLpEicDSg2UzHojpsA5AC17I/jDiy07GCQptpjWLcg==}
+  '@graphql-tools/merge@10.0.12':
+    resolution: {integrity: sha512-YRA38xLT4cALQxV53V+INzkZQDSGU+HGJTdZAtUOAjD/ZwiVrlR8t3F05f6a+LXHHHbp8yO338bsWkqGQlwgUg==}
     engines: {node: '>=22.18.0'}
     peerDependencies:
       graphql: ^16.0.0 || ^17.0.0
@@ -1543,8 +1543,8 @@ packages:
     peerDependencies:
       graphql: ^14.0.0 || ^15.0.0 || ^16.0.0 || ^17.0.0
 
-  '@graphql-tools/schema@11.0.11':
-    resolution: {integrity: sha512-UU+FdxyVWBYfvH01l6oQU3UjUhIqCtwbZEPVO1UThXpz/A9rSFpnORcmuLNEmWhS8diHW40uxlX76CALnHk5ug==}
+  '@graphql-tools/schema@11.0.12':
+    resolution: {integrity: sha512-I1B2zAmyI5Ib4x46vAjniixzLCjoYorsOPO1CtG9Xqnf47Gso2pD/seTFN/w3ywbKX19SULjx8e9RXbHGcbkOA==}
     engines: {node: '>=22.18.0'}
     peerDependencies:
       graphql: ^16.0.0 || ^17.0.0
@@ -6514,7 +6514,7 @@ snapshots:
     transitivePeerDependencies:
       - '@types/node'
 
-  '@graphql-tools/merge@10.0.11(graphql@17.2.0)':
+  '@graphql-tools/merge@10.0.12(graphql@17.2.0)':
     dependencies:
       '@graphql-tools/utils': 13.2.4(graphql@17.2.0)
       graphql: 17.2.0
@@ -6546,9 +6546,9 @@ snapshots:
       graphql: 17.2.0
       tslib: 2.8.1
 
-  '@graphql-tools/schema@11.0.11(graphql@17.2.0)':
+  '@graphql-tools/schema@11.0.12(graphql@17.2.0)':
     dependencies:
-      '@graphql-tools/merge': 10.0.11(graphql@17.2.0)
+      '@graphql-tools/merge': 10.0.12(graphql@17.2.0)
       '@graphql-tools/utils': 13.2.4(graphql@17.2.0)
       graphql: 17.2.0
       tslib: 2.9.1
